@@ -1,0 +1,42 @@
+<title>카타</title>
+<meta name="claude:search" content="Kata (카타) is a PC browser site of physical minigames you train and compete in: aim target rush, reaction time, number memory, timing and luck games. Play solo practice with a daily challenge, duel an AI, make friendly rooms with friends or climb a local ranked ladder, in Korean, Chinese, Japanese or English. Dark angular esports look with an orange accent and a 型 logo. Similar to aim trainers and reaction tests like Aim Lab or Human Benchmark.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="에임·반응속도·기억·타이밍·심리전 같은 피지컬 미니게임을 혼자 연습하고, AI와 겨루고, 데일리 챌린지로 기록을 쌓아 보세요. 한국어 · 中文 · 日本語 · English">
+<meta name="theme-color" content="#0d1014">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="카타 Kata">
+<meta property="og:title" content="카타 Kata — 한 판 더, 손에 익을 때까지">
+<meta property="og:description" content="에임·반응속도·기억·타이밍·심리전 같은 피지컬 미니게임을 혼자 연습하고, AI와 겨루고, 데일리 챌린지로 기록을 쌓아 보세요.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="카타 Kata — 한 판 더, 손에 익을 때까지">
+<meta name="twitter:description" content="에임·반응속도·기억·타이밍·심리전 같은 피지컬 미니게임을 혼자 연습하고, AI와 겨루고, 데일리 챌린지로 기록을 쌓아 보세요.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2028%2028'%3E%3Cpath%20d='M0%200H22L28%206V28H6L0%2022Z'%20fill='%23ff5a3c'/%3E%3Cpath%20d='M5.7%204.52%2014.26%204.52%2014.92%205.18%2014.92%206.88%205.7%206.88ZM4.46%209.03%2014.26%209.03%2014.92%209.69%2014.92%2011.39%205.12%2011.39%204.46%2010.73ZM9.08%206.88%2011.44%206.88%207.33%2015.59%204.88%2014.67ZM11.64%206.88%2013.89%206.88%2013.89%2015.59%2011.64%2015.59ZM16.77%204.52%2019.02%204.52%2019.02%2012.31%2016.77%2012.31ZM21.07%204.52%2022.67%204.52%2023.32%205.18%2023.32%2014.36%2022.09%2015.9%2019.43%2015.9%2019.43%2013.75%2021.07%2013.75ZM6.92%2016.82%2020.62%2016.82%2021.28%2017.48%2021.28%2019.18%207.58%2019.18%206.92%2018.52ZM12.66%2016.82%2015.12%2016.82%2015.12%2023.38%2012.66%2023.38ZM4.67%2021.12%2022.87%2021.12%2023.53%2021.78%2023.53%2023.48%205.33%2023.48%204.67%2022.83Z'%20fill='%2312100e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Chakra+Petch:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="core/style.css">
+
+<header class="top" id="top"></header>
+<div id="app">
+  <main id="view"></main>
+</div>
+<footer class="foot" id="foot" hidden></footer>
+<div class="gate" id="gate"></div>
+
+<script>
+/* 너무 오래된 브라우저 안내: 꼭 필요한 기능이 없으면 화면 맨 위에 안내 글을 띄운다 (크롬·엣지 111+, 파이어폭스 113+, 사파리 16.2+) */
+(function(){ try{
+  if (Element.prototype.replaceChildren && window.PointerEvent && window.CSS && CSS.supports && CSS.supports("color", "color-mix(in srgb, red, blue)")) return;
+  var M = {ko:"이 브라우저는 너무 오래돼서 화면이 깨질 수 있어요. Chrome·Edge·Firefox·Safari 최신 버전으로 열어 주세요.", zh:"此浏览器版本过旧，页面可能显示异常。请使用最新版 Chrome、Edge、Firefox 或 Safari 打开。", ja:"このブラウザは古いため、表示が崩れることがあります。Chrome・Edge・Firefox・Safari の最新版でお開きください。", en:"This browser is too old and the page may look broken. Please open it in the latest Chrome, Edge, Firefox or Safari."};
+  var l = String(navigator.language || "en").slice(0, 2);
+  window.addEventListener("DOMContentLoaded", function(){
+    var d = document.createElement("div"); d.id = "oldbrowser"; d.setAttribute("role", "alert"); d.textContent = M[l] || M.en;
+    d.style.cssText = "position:relative;z-index:99;padding:12px 16px;background:#ffb020;color:#1a1200;font:600 14px/1.5 system-ui,sans-serif;text-align:center";
+    document.body.insertBefore(d, document.body.firstChild);
+  });
+}catch(e){} })();
+</script>
+<script src="core/i18n.js"></script>
+<script src="core/arena.js"></script>
+<script src="core/screens.js"></script>
+<script src="core/online.js"></script>
+<script src="games/index.js"></script>
