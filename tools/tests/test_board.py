@@ -35,6 +35,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
         ctx = await b.new_context(viewport={'width': 1280, 'height': 860}, color_scheme='dark')
+        await ctx.add_init_script("window.KATA_SERVER = {url: '', key: ''}")      # 이 시험은 서버가 꺼진 상태와 가짜 remote를 본다 (진짜 서버 연결은 test_server.py)
         await ctx.route(re.compile(r'https://fonts\..*'), lambda r: r.abort())
         pg = await new_page(ctx, tag='A:')
 
@@ -111,7 +112,7 @@ async def main():
         ok('mine tab pressed by default', await pg.get_attribute('#lb-mine', 'aria-pressed') == 'true' and await pg.get_attribute('#lb-all', 'aria-pressed') == 'false')
         ok('global tab marked unavailable', await pg.get_attribute('#lb-all', 'aria-disabled') == 'true')
         await pg.click('#lb-all', force=True)   # aria-disabled라 playwright는 '비활성'으로 보지만 실제 사용자는 눌러 볼 수 있다
-        ok('locked note when not logged in', await pg.locator('#lb-locked').count() == 1 and '로그인' in await pg.inner_text('#lb-locked'), await pg.inner_text('#lb'))
+        ok('locked note when no server is connected', await pg.locator('#lb-locked').count() == 1 and '공개 사이트' in await pg.inner_text('#lb-locked'), await pg.inner_text('#lb'))
         ok('tab switches to all', await pg.get_attribute('#lb-all', 'aria-pressed') == 'true')
         await pg.click('#lb-mine'); ok('back to mine', await pg.locator('#lb-empty').count() == 1)
         await pg.click('#g-chimp'); ok('other solo game also has its own block', await pg.locator('#lb-empty').count() == 1)
@@ -204,6 +205,7 @@ async def main():
 
         # ---- 6. 예전 기록(최고 기록만 있던 기기) ----
         ctx2 = await b.new_context(viewport={'width': 1280, 'height': 860}, color_scheme='light')
+        await ctx2.add_init_script("window.KATA_SERVER = {url: '', key: ''}")
         await ctx2.add_init_script("if (!localStorage.getItem('chalna.__seeded')) { localStorage.setItem('chalna.best', JSON.stringify({aim: 500, chimp: 8})); localStorage.setItem('chalna.__seeded', '1') }")
         await ctx2.route(re.compile(r'https://fonts\..*'), lambda r: r.abort())
         pg2 = await new_page(ctx2, tag='B:')

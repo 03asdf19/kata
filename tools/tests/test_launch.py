@@ -83,7 +83,7 @@ async def main():
             await pg.fill('#nick', '테스터'); await pg.press('#nick', 'Enter'); await pg.click('.tile.lang[lang="ko"]'); await pg.wait_for_selector('.lobby')
             link = pg.locator('#privacy-link')
             ok('footer: privacy link opens in a new tab, safely', await link.get_attribute('href') == 'privacy.html' and await link.get_attribute('target') == '_blank' and 'noopener' in (await link.get_attribute('rel')))
-            ok('footer: text + version', (await pg.inner_text('#foot')).replace('\n', ' ') == '개인정보·이용안내 · 카타 v1.0', await pg.inner_text('#foot'))
+            ok('footer: text + version', (await pg.inner_text('#foot')).replace('\n', ' ') == '개인정보·이용안내 · 카타 v1.1', await pg.inner_text('#foot'))
             ok('footer sits below the content, inside the page width', await pg.evaluate("(() => { const f = document.getElementById('foot').getBoundingClientRect(), v = document.getElementById('view').getBoundingClientRect(); return f.top >= v.bottom - 1 && f.left >= 0 && f.right <= innerWidth })()"))
             await pg.screenshot(path=S + '/l01lobby-footer.png', full_page=True)
             async with ctx.expect_page() as newp: await link.click()
@@ -98,7 +98,7 @@ async def main():
                 vis = await pp.evaluate("[...document.querySelectorAll('section[data-l]')].filter(s => getComputedStyle(s).display !== 'none').map(s => s.dataset.l)")
                 h = await pp.evaluate("[...document.querySelectorAll('section[data-l]')].find(s => getComputedStyle(s).display !== 'none').querySelector('h1').textContent")
                 ok(f'privacy page language button {k}', vis == [k] and h == h1 and await pp.evaluate("document.documentElement.lang") == lang_attr and await pp.get_attribute(f'.lang button[data-k="{k}"]', 'aria-pressed') == 'true', (vis, h))
-            ok('all four languages have the same number of sections', await pp.evaluate("[...document.querySelectorAll('section[data-l]')].map(s => s.querySelectorAll('h2').length).join()") == '5,5,5,5')
+            ok('all four languages have the same number of sections', await pp.evaluate("[...document.querySelectorAll('section[data-l]')].map(s => s.querySelectorAll('h2').length).join()") == '6,6,6,6')
             ok('google privacy link is safe', await pp.evaluate("[...document.querySelectorAll('a[href^=\"https://\"]')].every(a => a.target === '_blank' && a.rel.includes('noopener'))"))
             await pp.close()
             pq = await ctx.new_page(); await pq.goto(BASE + 'privacy.html?lang=ja')
@@ -129,7 +129,7 @@ async def main():
             await pg.evaluate("document.documentElement.removeAttribute('data-theme')")
 
             # 네 언어의 아래 줄 글자
-            for lang, want in [('en', 'Privacy & terms · Kata v1.0'), ('ja', 'プライバシーと利用案内 · Kata v1.0'), ('zh', '隐私与使用说明 · Kata v1.0')]:
+            for lang, want in [('en', 'Privacy & terms · Kata v1.1'), ('ja', 'プライバシーと利用案内 · Kata v1.1'), ('zh', '隐私与使用说明 · Kata v1.1')]:
                 c2 = await b.new_context(viewport={'width': 1280, 'height': 720}, locale='ko-KR'); await c2.route(re.compile(r'https://fonts\..*'), lambda r: r.abort())
                 p2 = await new_page(c2, lang=lang); txt = (await p2.inner_text('#foot')).replace('\n', ' ')
                 ok(f'footer text in {lang}', txt == want, txt); await c2.close()

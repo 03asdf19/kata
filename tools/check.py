@@ -3,7 +3,7 @@
   python3 tools/check.py            검사
   python3 tools/check.py --relock   디자인/방식(core)을 일부러 바꿨을 때만: 새 상태를 고정
 """
-import hashlib, json, pathlib, sys
+import hashlib, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.dont_write_bytecode = True
 from build import root, build, game_ids
@@ -65,6 +65,7 @@ if sync_playwright:
         fails += page.evaluate("Arena.problems")
         fails += list(errors)
         loaded = page.evaluate("IDS")
+        solo = {}
         page.evaluate("state.nick = 'check'; state.lang = 'ko'")
         for g in loaded:
             before = len(errors)
@@ -74,6 +75,7 @@ if sync_playwright:
                         validChoice(GAMES[id].ai.choose({turn, mine, diff, seed:7, random:Math.random})))))""", g):
                     fails.append(f"{g}: ai.choose 가 -1~999 정수를 돌려주지 않아요")
             else:
+                solo[g] = info["better"]
                 e, n, h = (info["ai"][k][0] for k in ("easy", "normal", "hard"))
                 if not ((h < n < e) if info["better"] == "low" else (e < n < h)):
                     fails.append(f"{g}: AI 난이도 순서가 better 방향과 안 맞아요")
@@ -93,6 +95,18 @@ if sync_playwright:
             fails += [f"{g}: {m}" for m in errors[before:]]
             print(f"  {g}: {'확인' if len(errors) == before else '오류'}")
         browser.close()
+        # 4. 서버 규칙(supabase/schema.sql)에 솔로 게임이 모두 있고, 점수 방향이 같은지
+        schema = root / "supabase" / "schema.sql"
+        if schema.exists():
+            rules = dict(re.findall(r"^\s*\('([a-z0-9_]+)',\s*'(high|low)'", schema.read_text(encoding="utf-8"), flags=re.M))
+            for g, better in solo.items():
+                if g not in rules:
+                    fails.append(f"{g}: supabase/schema.sql 의 game_rules 에 이 게임이 없어요 (순위표에 점수가 안 올라가요)")
+                elif rules[g] != better:
+                    fails.append(f"{g}: 점수 방향이 게임({better})과 schema.sql({rules[g]})이 달라요")
+            for g in rules:
+                if g not in solo:
+                    print(f"참고: schema.sql 에 있는 {g} 는 솔로 게임 목록에 없어요")
 
 if fails:
     print("\n실패")

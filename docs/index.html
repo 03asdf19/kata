@@ -433,6 +433,14 @@ tr.me td:first-child{font-weight:700;color:var(--me)}
 .foot{max-width:1360px;margin:0 auto;padding:4px 24px 32px;text-align:center;font-size:12px;color:var(--muted)}
 .foot a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .foot a:hover{color:var(--ink)}
+/* 전체 순위: 참여 동의 카드와 참여 해제 */
+.brdjoin{display:flex;flex-direction:column;gap:8px;padding:10px;background:var(--surface2);box-shadow:inset 0 2px 0 var(--acc)}
+.brdjoin p{margin:0;color:var(--ink);line-height:1.5}
+.brdjoinrow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+.brdjoinrow a{font-size:12px}
+.brdleave{display:flex;flex-direction:column;gap:2px;margin-top:2px}
+.brdleave .err{min-height:0;font-size:12px}
+.btn.danger{color:var(--err);box-shadow:inset 0 0 0 1px var(--err)}
 
 </style>
 
@@ -474,7 +482,7 @@ searchPh:"게임 검색",selAll:"전체 선택",selNone:"전체 해제",picked:"
 roomSet:"방 설정",pwUse:"비밀번호 걸기",pwPh:"비밀번호 (4~12자)",pwErr:"비밀번호는 4~12자로 정해 주세요.",rounds:"라운드 수",roundsDec:"라운드 줄이기",roundsInc:"라운드 늘리기",randomNote:"체크한 게임 중에서 랜덤으로 나와요.",pickNone:"미니게임을 하나 이상 골라 주세요.",or:"또는",toCh:"도전장 코드로 겨루기",
 lockedRoom:"비밀번호가 걸린 방이에요",pwEnter:"비밀번호",pwJoin:"입장",pwWrong:"비밀번호가 달라요.",pwRoom:"비밀번호 방",roomRounds:"{n}라운드",roomGames:"게임 {n}개 중 랜덤",roomEdit:"설정 바꾸기",roomEditDone:"설정 닫기",
 loginDesc:"로그인하면 레이팅을 쌓고 티어를 올릴 수 있어요.",tierDiv:"4~1 구간",tierNoDiv:"구간 없음",rkTitle:"랭크 규칙 (임시)",rkRounds:"{n}라운드 고정",rkBan:"서로 {n}개씩 밴",rkPick:"남은 게임 중 {n}개 랜덤 출제",rkNote:"세부 규칙은 정해지는 대로 바뀔 수 있어요.",sound:"효과음",base:"AI 기준선",gradeAt:"{d} AI 이상",gradeLow:"쉬움 AI 아래",nextGoal:"다음 목표: {d} AI {s} ({g} 차이)",daily:"오늘의 챌린지",dailyDesc:"매일 모두에게 같은 3게임, 같은 문제가 나와요. 처음 끝까지 한 기록이 오늘의 기록이고, 하루도 안 빠지면 연속일이 쌓여요.",dailyGames:"오늘의 게임",streakDays:"{n}일 연속",dailyLeft:"다음 챌린지까지 {h}시간 {m}분",dailyDone:"오늘 완료",dailyAria:"오늘의 챌린지, {n}일 연속",dailyShare:"결과 공유",
-pcTitle:"PC 전용 사이트예요",pcDesc:"마우스와 키보드가 있는 컴퓨터에서 접속해 주세요.",pcAnyway:"그래도 둘러보기",rkPlay:"랭크 시작",rkLocal:"로컬 랭크",rkLocalNote:"지금은 이 브라우저 안에서 AI와 겨루는 임시 랭크예요. 기록은 이 브라우저에만 저장되고, 서버와 로그인이 생기면 사람과 겨루는 랭크로 바뀌어요.",rkPlacing:"배치 {n}/{m}",rkUnranked:"배치 중",rkPlaceNote:"배치 경기 {m}판을 마치면 티어가 정해져요.",lp:"LP",rkNext:"{t}까지 {n} LP",rkTopTier:"최고 티어예요",rkRecord:"{w}승 {d}무 {l}패",rkHist:"최근 전적",rkHistNone:"아직 전적이 없어요. 첫 경기를 해보세요.",rkReset:"전적 초기화",rkResetSure:"정말 초기화할까요? 한 번 더 누르세요",banTitle:"밴할 게임 {n}개",banHint:"밴한 게임은 이번 경기에 나오지 않아요. {n}개를 고른 뒤 다른 걸 누르면 먼저 고른 게임이 풀려요.",banCount:"{a} / {b}개 밴",banGo:"밴 확정",drawTitle:"이번 경기",banMine:"내 밴",banAi:"AI 밴",drawList:"출제 게임 (순서대로)",rkGo:"경기 시작",opp:"상대",quitRk:"지금 나가면 이 경기는 패배로 기록돼요.",stay:"돌아가기",leave:"나가기 (패배)",forfeit:"기권패",rkPromo:"승급! {r}",rkDemo:"강등 {r}",rkPlaced:"배치 완료! {r}",rkPlaceProg:"배치 경기 {n}/{m} 완료",rkW:"승",rkL:"패",rkD:"무",rkPl:"배치",rkAbandon:"지난 경기를 끝내지 않고 나가서 패배로 기록됐어요.",teamPlay:"팀전 (A팀 vs B팀)",teamPlayDesc:"팀을 나눠 겨뤄요. 라운드마다 팀원 기록의 평균이 더 좋은 팀이 1점. 1대1 게임은 팀 대표가 한 명씩 나와요.",teamMode:"팀전",teamA:"A팀",teamB:"B팀",teamPickA:"A팀으로",teamPickB:"B팀으로",teamShuffle:"랜덤으로 섞기",teamBenchTitle:"팀 없음",teamEmpty:"팀을 나눠 주세요. 각 팀에 한 명 이상, 같은 인원이어야 시작할 수 있어요.",teamSizes:"팀 인원이 같아야 시작할 수 있어요 ({a} : {b})",teamMax:"팀전은 최대 24명까지예요.",teamBench:"팀을 고르지 않은 {n}명은 이번 경기에 빠져요.",teamCol:"팀",teamRep:"대표전",teamWaitRound:"팀원을 기다리는 중이에요.",teamWaitDuel:"대표들의 경기가 끝나길 기다리는 중이에요.",teamNote:"라운드마다 팀원 기록의 평균이 더 좋은 팀이 1점이에요. 1대1 게임은 대표 한 명씩 맞붙고 나머지는 지켜봐요.",lbTitle:"기록",lbMine:"내 기록",lbAll:"전체 순위",lbLocked:"로그인하면 다른 플레이어 순위를 볼 수 있어요.",lbEmpty:"아직 기록이 없어요. 한 판 해볼까요?",lbMore:"10위까지 보기",lbLess:"접기",lbLoading:"불러오는 중…",lbFail:"순위를 불러오지 못했어요.",lbPct:"상위 {p}%",lbPlace:"{n}위",lbRankLine:"이 기기 기록 {n}위",recTitle:"대결 전적",recLine:"{w}승 {l}패 {d}무",recRate:"승률 {p}%",recNone:"아직 대결 기록이 없어요. 연습이나 AI 대전에서 쌓여요.",
+pcTitle:"PC 전용 사이트예요",pcDesc:"마우스와 키보드가 있는 컴퓨터에서 접속해 주세요.",pcAnyway:"그래도 둘러보기",rkPlay:"랭크 시작",rkLocal:"로컬 랭크",rkLocalNote:"지금은 이 브라우저 안에서 AI와 겨루는 임시 랭크예요. 기록은 이 브라우저에만 저장되고, 서버와 로그인이 생기면 사람과 겨루는 랭크로 바뀌어요.",rkPlacing:"배치 {n}/{m}",rkUnranked:"배치 중",rkPlaceNote:"배치 경기 {m}판을 마치면 티어가 정해져요.",lp:"LP",rkNext:"{t}까지 {n} LP",rkTopTier:"최고 티어예요",rkRecord:"{w}승 {d}무 {l}패",rkHist:"최근 전적",rkHistNone:"아직 전적이 없어요. 첫 경기를 해보세요.",rkReset:"전적 초기화",rkResetSure:"정말 초기화할까요? 한 번 더 누르세요",banTitle:"밴할 게임 {n}개",banHint:"밴한 게임은 이번 경기에 나오지 않아요. {n}개를 고른 뒤 다른 걸 누르면 먼저 고른 게임이 풀려요.",banCount:"{a} / {b}개 밴",banGo:"밴 확정",drawTitle:"이번 경기",banMine:"내 밴",banAi:"AI 밴",drawList:"출제 게임 (순서대로)",rkGo:"경기 시작",opp:"상대",quitRk:"지금 나가면 이 경기는 패배로 기록돼요.",stay:"돌아가기",leave:"나가기 (패배)",forfeit:"기권패",rkPromo:"승급! {r}",rkDemo:"강등 {r}",rkPlaced:"배치 완료! {r}",rkPlaceProg:"배치 경기 {n}/{m} 완료",rkW:"승",rkL:"패",rkD:"무",rkPl:"배치",rkAbandon:"지난 경기를 끝내지 않고 나가서 패배로 기록됐어요.",teamPlay:"팀전 (A팀 vs B팀)",teamPlayDesc:"팀을 나눠 겨뤄요. 라운드마다 팀원 기록의 평균이 더 좋은 팀이 1점. 1대1 게임은 팀 대표가 한 명씩 나와요.",teamMode:"팀전",teamA:"A팀",teamB:"B팀",teamPickA:"A팀으로",teamPickB:"B팀으로",teamShuffle:"랜덤으로 섞기",teamBenchTitle:"팀 없음",teamEmpty:"팀을 나눠 주세요. 각 팀에 한 명 이상, 같은 인원이어야 시작할 수 있어요.",teamSizes:"팀 인원이 같아야 시작할 수 있어요 ({a} : {b})",teamMax:"팀전은 최대 24명까지예요.",teamBench:"팀을 고르지 않은 {n}명은 이번 경기에 빠져요.",teamCol:"팀",teamRep:"대표전",teamWaitRound:"팀원을 기다리는 중이에요.",teamWaitDuel:"대표들의 경기가 끝나길 기다리는 중이에요.",teamNote:"라운드마다 팀원 기록의 평균이 더 좋은 팀이 1점이에요. 1대1 게임은 대표 한 명씩 맞붙고 나머지는 지켜봐요.",lbTitle:"기록",lbMine:"내 기록",lbAll:"전체 순위",lbLocked:"전체 순위는 서버가 연결된 공개 사이트에서 열려요.",lbJoinText:"전체 순위에 참여하면 닉네임과 게임별 최고 기록이 서버에 올라가고, 다른 플레이어에게 보여요. 이메일이나 비밀번호는 필요 없고, 언제든 내 기록을 지울 수 있어요.",lbJoinYes:"참여하고 순위 보기",lbLeave:"참여 해제 · 내 서버 기록 삭제",lbLeaveSure:"정말 지울까요? 한 번 더 누르면 지워져요",lbEmpty:"아직 기록이 없어요. 한 판 해볼까요?",lbMore:"10위까지 보기",lbLess:"접기",lbLoading:"불러오는 중…",lbFail:"순위를 불러오지 못했어요.",lbPct:"상위 {p}%",lbPlace:"{n}위",lbRankLine:"이 기기 기록 {n}위",recTitle:"대결 전적",recLine:"{w}승 {l}패 {d}무",recRate:"승률 {p}%",recNone:"아직 대결 기록이 없어요. 연습이나 AI 대전에서 쌓여요.",
 footPrivacy:"개인정보·이용안내",dTitle:"이번 판 기록",dAcc:"정확도",dHits:"성공",dMiss:"실수",dAvg:"평균",dBest:"가장 빠름",dWorst:"가장 느림",dTime:"걸린 시간",dLast:"마지막 도전",dHold:"최장 유지",dSec:"초",dEach:"시도별 기록",},
 zh:{brand:"Kata",noGames:"还没有任何游戏。",gameErr:"这个游戏出错了。",tagline:"再来一局，练到手熟为止",nickTitle:"请设置昵称",nickPh:"昵称（2~12个字）",confirm:"确定",nickErr:"昵称请输入2~12个字。",back:"← 返回",changeLang:"切换语言",langTitle:"请选择语言",modeTitle:"{n}，想玩哪种模式？",practice:"练习",practiceDesc:"独自挑战所有小游戏，刷新纪录",versus:"竞技",versusDesc:"和AI或朋友一决高下",practiceTitle:"选择要练习的游戏",best:"我的最佳纪录",none:"暂无纪录",start:"开始",retry:"再来一次",toList:"游戏列表",quit:"退出",newBest:"刷新最佳纪录！",
 ai:"AI对战",aiDesc:"选择难度，与AI一对一",friend:"友谊赛",friendDesc:"和朋友挑战同一套题目",ranked:"排位赛",rankedDesc:"赢取积分，提升段位",locked:"登录后可用",login:"登录",loginSoon:"登录功能尚未接通。接入保存账号和积分的服务器后即可开放。",tiersPlan:"排位段位",tiers:"青铜,白银,黄金,铂金,钻石,大师,王者",
@@ -488,7 +496,7 @@ searchPh:"搜索游戏",selAll:"全选",selNone:"全部取消",picked:"已选 {n
 roomSet:"房间设置",pwUse:"设置密码",pwPh:"密码（4~12位）",pwErr:"密码请设置为4~12位。",rounds:"回合数",roundsDec:"减少回合",roundsInc:"增加回合",randomNote:"将从勾选的游戏中随机出题。",pickNone:"请至少选择一个小游戏。",or:"或",toCh:"用挑战码对战",
 lockedRoom:"这个房间设有密码",pwEnter:"密码",pwJoin:"进入",pwWrong:"密码不正确。",pwRoom:"密码房",roomRounds:"{n}回合",roomGames:"从 {n} 个游戏中随机",roomEdit:"修改设置",roomEditDone:"关闭设置",
 loginDesc:"登录后即可累积积分、提升段位。",tierDiv:"4~1段",tierNoDiv:"无分段",rkTitle:"排位规则（暂定）",rkRounds:"固定{n}回合",rkBan:"双方各禁用{n}个游戏",rkPick:"从剩余游戏中随机抽取{n}个",rkNote:"具体规则确定后可能会调整。",sound:"音效",base:"AI基准线",gradeAt:"达到{d}AI水平",gradeLow:"低于简单AI",nextGoal:"下一个目标：{d}AI {s}（差{g}）",daily:"每日挑战",dailyDesc:"每天所有人都会拿到同样的3个游戏、同样的题目。第一次完整完成的成绩就是当天成绩，每天不间断就能累积连续天数。",dailyGames:"今日游戏",streakDays:"连续{n}天",dailyLeft:"距下一次挑战还有{h}小时{m}分",dailyDone:"今日已完成",dailyAria:"每日挑战，连续{n}天",dailyShare:"分享结果",
-pcTitle:"本网站仅支持电脑",pcDesc:"请用带鼠标和键盘的电脑访问。",pcAnyway:"仍要浏览",rkPlay:"开始排位",rkLocal:"本地排位",rkLocalNote:"目前是在本浏览器内与AI对战的临时排位，记录只保存在本浏览器中。有了服务器和登录后，将改为与真人对战的排位。",rkPlacing:"定位赛 {n}/{m}",rkUnranked:"定位中",rkPlaceNote:"完成{m}场定位赛后确定段位。",lp:"胜点",rkNext:"距{t}还差{n}胜点",rkTopTier:"已是最高段位",rkRecord:"{w}胜 {d}平 {l}负",rkHist:"近期战绩",rkHistNone:"还没有战绩。来打第一场吧。",rkReset:"重置战绩",rkResetSure:"确定重置吗？请再点一次",banTitle:"禁用{n}个游戏",banHint:"被禁用的游戏本场不会出现。选满{n}个后再点其他游戏，会取消最早选的那个。",banCount:"已禁用 {a} / {b}",banGo:"确认禁用",drawTitle:"本场比赛",banMine:"我的禁用",banAi:"AI禁用",drawList:"出题游戏（按顺序）",rkGo:"开始比赛",opp:"对手",quitRk:"现在退出，本场将记为失败。",stay:"返回比赛",leave:"退出（判负）",forfeit:"弃权负",rkPromo:"晋级！{r}",rkDemo:"降级 {r}",rkPlaced:"定位完成！{r}",rkPlaceProg:"定位赛 {n}/{m} 完成",rkW:"胜",rkL:"负",rkD:"平",rkPl:"定位",rkAbandon:"上一场比赛未打完就离开了，已记为失败。",teamPlay:"团队赛（A队 vs B队）",teamPlayDesc:"分成两队对战。每回合队员成绩的平均值更好的一队得1分。1对1游戏由双方各派一名代表出战。",teamMode:"团队赛",teamA:"A队",teamB:"B队",teamPickA:"加入A队",teamPickB:"加入B队",teamShuffle:"随机打乱",teamBenchTitle:"未分队",teamEmpty:"请先分队。每队至少一人且人数相同才能开始。",teamSizes:"两队人数相同才能开始（{a} : {b}）",teamMax:"团队赛最多24人。",teamBench:"没有选队的{n}人这局不参加。",teamCol:"队伍",teamRep:"代表赛",teamWaitRound:"正在等待队友。",teamWaitDuel:"正在等待代表们打完。",teamNote:"每回合队员成绩平均值更好的一队得1分。1对1游戏由双方各一名代表对决，其他人观战。",lbTitle:"记录",lbMine:"我的记录",lbAll:"全部排名",lbLocked:"登录后可查看其他玩家的排名。",lbEmpty:"还没有记录，来一局吧？",lbMore:"查看前10名",lbLess:"收起",lbLoading:"加载中…",lbFail:"无法加载排名。",lbPct:"前 {p}%",lbPlace:"第{n}名",lbRankLine:"本机记录第 {n} 名",recTitle:"对战战绩",recLine:"{w}胜 {l}负 {d}平",recRate:"胜率 {p}%",recNone:"还没有对战记录，在练习或AI对战中累积。",
+pcTitle:"本网站仅支持电脑",pcDesc:"请用带鼠标和键盘的电脑访问。",pcAnyway:"仍要浏览",rkPlay:"开始排位",rkLocal:"本地排位",rkLocalNote:"目前是在本浏览器内与AI对战的临时排位，记录只保存在本浏览器中。有了服务器和登录后，将改为与真人对战的排位。",rkPlacing:"定位赛 {n}/{m}",rkUnranked:"定位中",rkPlaceNote:"完成{m}场定位赛后确定段位。",lp:"胜点",rkNext:"距{t}还差{n}胜点",rkTopTier:"已是最高段位",rkRecord:"{w}胜 {d}平 {l}负",rkHist:"近期战绩",rkHistNone:"还没有战绩。来打第一场吧。",rkReset:"重置战绩",rkResetSure:"确定重置吗？请再点一次",banTitle:"禁用{n}个游戏",banHint:"被禁用的游戏本场不会出现。选满{n}个后再点其他游戏，会取消最早选的那个。",banCount:"已禁用 {a} / {b}",banGo:"确认禁用",drawTitle:"本场比赛",banMine:"我的禁用",banAi:"AI禁用",drawList:"出题游戏（按顺序）",rkGo:"开始比赛",opp:"对手",quitRk:"现在退出，本场将记为失败。",stay:"返回比赛",leave:"退出（判负）",forfeit:"弃权负",rkPromo:"晋级！{r}",rkDemo:"降级 {r}",rkPlaced:"定位完成！{r}",rkPlaceProg:"定位赛 {n}/{m} 完成",rkW:"胜",rkL:"负",rkD:"平",rkPl:"定位",rkAbandon:"上一场比赛未打完就离开了，已记为失败。",teamPlay:"团队赛（A队 vs B队）",teamPlayDesc:"分成两队对战。每回合队员成绩的平均值更好的一队得1分。1对1游戏由双方各派一名代表出战。",teamMode:"团队赛",teamA:"A队",teamB:"B队",teamPickA:"加入A队",teamPickB:"加入B队",teamShuffle:"随机打乱",teamBenchTitle:"未分队",teamEmpty:"请先分队。每队至少一人且人数相同才能开始。",teamSizes:"两队人数相同才能开始（{a} : {b}）",teamMax:"团队赛最多24人。",teamBench:"没有选队的{n}人这局不参加。",teamCol:"队伍",teamRep:"代表赛",teamWaitRound:"正在等待队友。",teamWaitDuel:"正在等待代表们打完。",teamNote:"每回合队员成绩平均值更好的一队得1分。1对1游戏由双方各一名代表对决，其他人观战。",lbTitle:"记录",lbMine:"我的记录",lbAll:"全部排名",lbLocked:"全部排名需要在已连接服务器的公开网站上使用。",lbJoinText:"参加全部排名后，你的昵称和各游戏最佳成绩会上传到服务器，并显示给其他玩家。无需邮箱或密码，随时可以删除自己的记录。",lbJoinYes:"参加并查看排名",lbLeave:"退出排名 · 删除我的服务器记录",lbLeaveSure:"确定删除吗？再点一次即可删除",lbEmpty:"还没有记录，来一局吧？",lbMore:"查看前10名",lbLess:"收起",lbLoading:"加载中…",lbFail:"无法加载排名。",lbPct:"前 {p}%",lbPlace:"第{n}名",lbRankLine:"本机记录第 {n} 名",recTitle:"对战战绩",recLine:"{w}胜 {l}负 {d}平",recRate:"胜率 {p}%",recNone:"还没有对战记录，在练习或AI对战中累积。",
 footPrivacy:"隐私与使用说明",dTitle:"本局记录",dAcc:"准确率",dHits:"成功",dMiss:"失误",dAvg:"平均",dBest:"最快",dWorst:"最慢",dTime:"用时",dLast:"最后一次挑战",dHold:"最长保持",dSec:"秒",dEach:"每次记录",},
 ja:{brand:"Kata",noGames:"まだゲームがありません。",gameErr:"このゲームでエラーが起きました。",tagline:"もう一戦、手に馴染むまで",nickTitle:"ニックネームを決めてください",nickPh:"ニックネーム（2〜12文字）",confirm:"決定",nickErr:"ニックネームは2〜12文字で入力してください。",back:"← 戻る",changeLang:"言語を変更",langTitle:"言語を選んでください",modeTitle:"{n}さん、どのモードで遊びますか？",practice:"練習",practiceDesc:"すべてのミニゲームで自己ベストを目指す",versus:"対戦",versusDesc:"AIや友だちと勝負する",practiceTitle:"練習するゲームを選んでください",best:"自己ベスト",none:"記録なし",start:"スタート",retry:"もう一度",toList:"ゲーム一覧",quit:"やめる",newBest:"自己ベスト更新！",
 ai:"AI対戦",aiDesc:"難易度を選んでAIと1対1",friend:"フレンド対戦",friendDesc:"友だちと同じ問題で勝負",ranked:"ランク対戦",rankedDesc:"ポイントをかけてランクを上げる",locked:"ログイン後に利用可能",login:"ログイン",loginSoon:"ログイン機能はまだ接続されていません。アカウントと得点を保存するサーバーをつなぐと利用できます。",tiersPlan:"ランクティア",tiers:"ブロンズ,シルバー,ゴールド,プラチナ,ダイヤモンド,マスター,チャレンジャー",
@@ -502,7 +510,7 @@ searchPh:"ゲームを検索",selAll:"すべて選択",selNone:"すべて解除"
 roomSet:"ルーム設定",pwUse:"パスワードをかける",pwPh:"パスワード（4〜12文字）",pwErr:"パスワードは4〜12文字で決めてください。",rounds:"ラウンド数",roundsDec:"ラウンドを減らす",roundsInc:"ラウンドを増やす",randomNote:"チェックしたゲームからランダムで出ます。",pickNone:"ミニゲームを1つ以上選んでください。",or:"または",toCh:"挑戦コードで勝負",
 lockedRoom:"パスワードのかかったルームです",pwEnter:"パスワード",pwJoin:"入室",pwWrong:"パスワードが違います。",pwRoom:"パスワード制",roomRounds:"{n}ラウンド",roomGames:"{n}個のゲームからランダム",roomEdit:"設定を変える",roomEditDone:"設定を閉じる",
 loginDesc:"ログインするとレーティングを貯めてランクを上げられます。",tierDiv:"4〜1区分",tierNoDiv:"区分なし",rkTitle:"ランクルール（仮）",rkRounds:"{n}ラウンド固定",rkBan:"お互いに{n}個ずつバン",rkPick:"残りのゲームから{n}個をランダム出題",rkNote:"細かいルールは決まり次第変わることがあります。",sound:"効果音",base:"AIの基準",gradeAt:"{d}AI以上",gradeLow:"かんたんAI未満",nextGoal:"次の目標：{d}AI {s}（差{g}）",daily:"デイリーチャレンジ",dailyDesc:"毎日みんな同じ3ゲーム、同じ問題が出ます。最初に最後までやった記録がその日の記録で、毎日続けると連続日数がたまります。",dailyGames:"今日のゲーム",streakDays:"{n}日連続",dailyLeft:"次のチャレンジまで{h}時間{m}分",dailyDone:"本日完了",dailyAria:"デイリーチャレンジ、{n}日連続",dailyShare:"結果をシェア",
-pcTitle:"PC専用サイトです",pcDesc:"マウスとキーボードのあるパソコンからアクセスしてください。",pcAnyway:"このまま見る",rkPlay:"ランク開始",rkLocal:"ローカルランク",rkLocalNote:"今はこのブラウザ内でAIと戦う仮のランクです。記録はこのブラウザにだけ保存され、サーバーとログインができたら対人ランクに変わります。",rkPlacing:"配置 {n}/{m}",rkUnranked:"配置中",rkPlaceNote:"配置試合{m}戦を終えるとランクが決まります。",lp:"LP",rkNext:"{t}まであと{n} LP",rkTopTier:"最高ランクです",rkRecord:"{w}勝 {d}分 {l}敗",rkHist:"最近の戦績",rkHistNone:"まだ戦績がありません。最初の試合をどうぞ。",rkReset:"戦績をリセット",rkResetSure:"本当にリセットしますか？もう一度押してください",banTitle:"バンするゲーム{n}個",banHint:"バンしたゲームは今回の試合に出ません。{n}個選んだ後に別のゲームを押すと、先に選んだものが外れます。",banCount:"バン {a} / {b}",banGo:"バン確定",drawTitle:"今回の試合",banMine:"自分のバン",banAi:"AIのバン",drawList:"出題ゲーム（順番）",rkGo:"試合開始",opp:"相手",quitRk:"今抜けるとこの試合は敗北になります。",stay:"戻る",leave:"抜ける（敗北）",forfeit:"棄権負け",rkPromo:"昇格！{r}",rkDemo:"降格 {r}",rkPlaced:"配置完了！{r}",rkPlaceProg:"配置試合 {n}/{m} 完了",rkW:"勝",rkL:"負",rkD:"分",rkPl:"配置",rkAbandon:"前の試合を終えずに離れたため、敗北として記録しました。",teamPlay:"チーム戦（Aチーム vs Bチーム）",teamPlayDesc:"2チームに分かれて対戦。ラウンドごとにメンバーの記録の平均が良いチームが1点。1対1のゲームは各チームの代表が1人ずつ出ます。",teamMode:"チーム戦",teamA:"Aチーム",teamB:"Bチーム",teamPickA:"Aチームへ",teamPickB:"Bチームへ",teamShuffle:"ランダムに分ける",teamBenchTitle:"チームなし",teamEmpty:"チームを分けてください。各チーム1人以上で同じ人数のときだけ始められます。",teamSizes:"チームの人数が同じでないと始められません（{a} : {b}）",teamMax:"チーム戦は最大24人までです。",teamBench:"チームを選んでいない{n}人は今回の試合に参加しません。",teamCol:"チーム",teamRep:"代表戦",teamWaitRound:"チームメイトを待っています。",teamWaitDuel:"代表の試合が終わるのを待っています。",teamNote:"ラウンドごとにメンバーの記録の平均が良いチームが1点です。1対1のゲームは代表1人ずつが対戦し、残りは観戦します。",lbTitle:"記録",lbMine:"自分の記録",lbAll:"全体ランキング",lbLocked:"ログインすると他のプレイヤーの順位を見られます。",lbEmpty:"まだ記録がありません。1回遊んでみましょう。",lbMore:"10位まで見る",lbLess:"たたむ",lbLoading:"読み込み中…",lbFail:"ランキングを読み込めませんでした。",lbPct:"上位 {p}%",lbPlace:"{n}位",lbRankLine:"この端末の記録 {n}位",recTitle:"対戦成績",recLine:"{w}勝 {l}敗 {d}分",recRate:"勝率 {p}%",recNone:"まだ対戦記録がありません。練習やAI対戦で貯まります。",
+pcTitle:"PC専用サイトです",pcDesc:"マウスとキーボードのあるパソコンからアクセスしてください。",pcAnyway:"このまま見る",rkPlay:"ランク開始",rkLocal:"ローカルランク",rkLocalNote:"今はこのブラウザ内でAIと戦う仮のランクです。記録はこのブラウザにだけ保存され、サーバーとログインができたら対人ランクに変わります。",rkPlacing:"配置 {n}/{m}",rkUnranked:"配置中",rkPlaceNote:"配置試合{m}戦を終えるとランクが決まります。",lp:"LP",rkNext:"{t}まであと{n} LP",rkTopTier:"最高ランクです",rkRecord:"{w}勝 {d}分 {l}敗",rkHist:"最近の戦績",rkHistNone:"まだ戦績がありません。最初の試合をどうぞ。",rkReset:"戦績をリセット",rkResetSure:"本当にリセットしますか？もう一度押してください",banTitle:"バンするゲーム{n}個",banHint:"バンしたゲームは今回の試合に出ません。{n}個選んだ後に別のゲームを押すと、先に選んだものが外れます。",banCount:"バン {a} / {b}",banGo:"バン確定",drawTitle:"今回の試合",banMine:"自分のバン",banAi:"AIのバン",drawList:"出題ゲーム（順番）",rkGo:"試合開始",opp:"相手",quitRk:"今抜けるとこの試合は敗北になります。",stay:"戻る",leave:"抜ける（敗北）",forfeit:"棄権負け",rkPromo:"昇格！{r}",rkDemo:"降格 {r}",rkPlaced:"配置完了！{r}",rkPlaceProg:"配置試合 {n}/{m} 完了",rkW:"勝",rkL:"負",rkD:"分",rkPl:"配置",rkAbandon:"前の試合を終えずに離れたため、敗北として記録しました。",teamPlay:"チーム戦（Aチーム vs Bチーム）",teamPlayDesc:"2チームに分かれて対戦。ラウンドごとにメンバーの記録の平均が良いチームが1点。1対1のゲームは各チームの代表が1人ずつ出ます。",teamMode:"チーム戦",teamA:"Aチーム",teamB:"Bチーム",teamPickA:"Aチームへ",teamPickB:"Bチームへ",teamShuffle:"ランダムに分ける",teamBenchTitle:"チームなし",teamEmpty:"チームを分けてください。各チーム1人以上で同じ人数のときだけ始められます。",teamSizes:"チームの人数が同じでないと始められません（{a} : {b}）",teamMax:"チーム戦は最大24人までです。",teamBench:"チームを選んでいない{n}人は今回の試合に参加しません。",teamCol:"チーム",teamRep:"代表戦",teamWaitRound:"チームメイトを待っています。",teamWaitDuel:"代表の試合が終わるのを待っています。",teamNote:"ラウンドごとにメンバーの記録の平均が良いチームが1点です。1対1のゲームは代表1人ずつが対戦し、残りは観戦します。",lbTitle:"記録",lbMine:"自分の記録",lbAll:"全体ランキング",lbLocked:"全体ランキングは、サーバーにつながった公開サイトで利用できます。",lbJoinText:"全体ランキングに参加すると、ニックネームとゲームごとのベスト記録がサーバーに送られ、他のプレイヤーに表示されます。メールやパスワードは不要で、いつでも自分の記録を削除できます。",lbJoinYes:"参加してランキングを見る",lbLeave:"参加をやめる・サーバーの記録を削除",lbLeaveSure:"本当に削除しますか？もう一度押すと削除されます",lbEmpty:"まだ記録がありません。1回遊んでみましょう。",lbMore:"10位まで見る",lbLess:"たたむ",lbLoading:"読み込み中…",lbFail:"ランキングを読み込めませんでした。",lbPct:"上位 {p}%",lbPlace:"{n}位",lbRankLine:"この端末の記録 {n}位",recTitle:"対戦成績",recLine:"{w}勝 {l}敗 {d}分",recRate:"勝率 {p}%",recNone:"まだ対戦記録がありません。練習やAI対戦で貯まります。",
 footPrivacy:"プライバシーと利用案内",dTitle:"今回の記録",dAcc:"正確さ",dHits:"成功",dMiss:"ミス",dAvg:"平均",dBest:"最速",dWorst:"最遅",dTime:"所要時間",dLast:"最後の挑戦",dHold:"最長キープ",dSec:"秒",dEach:"試行ごとの記録",},
 en:{brand:"Kata",noGames:"No games added yet.",gameErr:"This game hit an error.",tagline:"One more round, until it's second nature",nickTitle:"Choose a nickname",nickPh:"Nickname (2–12 characters)",confirm:"Confirm",nickErr:"Use 2 to 12 characters.",back:"← Back",changeLang:"Language",langTitle:"Choose your language",modeTitle:"{n}, pick a mode",practice:"Practice",practiceDesc:"Play every minigame solo and beat your records",versus:"Compete",versusDesc:"Go up against the AI or your friends",practiceTitle:"Pick a game to practice",best:"Personal best",none:"No record",start:"Start",retry:"Play again",toList:"All games",quit:"Quit",newBest:"New personal best!",
 ai:"AI Match",aiDesc:"Pick a difficulty and duel the AI",friend:"Friendly Match",friendDesc:"Take on the same challenge as your friends",ranked:"Ranked Match",rankedDesc:"Play for points and climb the tiers",locked:"Log in to play",login:"Log in",loginSoon:"Login isn't connected yet. Ranked opens once a server for accounts and ratings is added.",tiersPlan:"Ranked tiers",tiers:"Bronze,Silver,Gold,Platinum,Diamond,Master,Challenger",
@@ -516,7 +524,7 @@ searchPh:"Search games",selAll:"Select all",selNone:"Clear all",picked:"{n} sele
 roomSet:"Room settings",pwUse:"Password",pwPh:"Password (4–12 characters)",pwErr:"Use 4 to 12 characters for the password.",rounds:"Rounds",roundsDec:"Fewer rounds",roundsInc:"More rounds",randomNote:"Games are drawn at random from the ones you check.",pickNone:"Pick at least one minigame.",or:"or",toCh:"Play with a challenge code",
 lockedRoom:"This room is password-protected",pwEnter:"Password",pwJoin:"Enter",pwWrong:"Wrong password.",pwRoom:"Password room",roomRounds:"{n} rounds",roomGames:"Random from {n} games",roomEdit:"Edit settings",roomEditDone:"Close settings",
 loginDesc:"Log in to build your rating and climb the tiers.",tierDiv:"Divisions IV–I",tierNoDiv:"No divisions",rkTitle:"Ranked rules (draft)",rkRounds:"{n} rounds, fixed",rkBan:"Each side bans {n} games",rkPick:"{n} games drawn at random from the rest",rkNote:"Details may change once the rules are final.",sound:"Sound",base:"AI benchmarks",gradeAt:"{d} AI or better",gradeLow:"Below Easy AI",nextGoal:"Next goal: {d} AI {s} ({g} away)",daily:"Daily Challenge",dailyDesc:"Everyone gets the same 3 games and the same puzzles each day. Your first full run counts as today's result, and playing every day builds your streak.",dailyGames:"Today's games",streakDays:"{n}-day streak",dailyLeft:"Next challenge in {h}h {m}m",dailyDone:"Done today",dailyAria:"Daily challenge, {n}-day streak",dailyShare:"Share result",
-pcTitle:"This site is built for PC",pcDesc:"Please visit on a computer with a mouse and keyboard.",pcAnyway:"Look around anyway",rkPlay:"Play ranked",rkLocal:"Local ranked",rkLocalNote:"For now this is a temporary ranked mode against the AI, stored only in this browser. It becomes a real player-vs-player ladder once servers and login exist.",rkPlacing:"Placement {n}/{m}",rkUnranked:"Placing",rkPlaceNote:"Your tier is set after {m} placement matches.",lp:"LP",rkNext:"{n} LP to {t}",rkTopTier:"Top tier reached",rkRecord:"{w}W {d}D {l}L",rkHist:"Recent matches",rkHistNone:"No matches yet. Play your first one.",rkReset:"Reset record",rkResetSure:"Sure? Press again to reset",banTitle:"Ban {n} games",banHint:"Banned games won't appear this match. Once {n} are picked, choosing another releases the oldest pick.",banCount:"Banned {a} / {b}",banGo:"Lock bans",drawTitle:"This match",banMine:"Your bans",banAi:"AI bans",drawList:"Games (in order)",rkGo:"Start match",opp:"Opponent",quitRk:"Leaving now counts as a loss.",stay:"Stay",leave:"Leave (loss)",forfeit:"Forfeit",rkPromo:"Promoted! {r}",rkDemo:"Demoted {r}",rkPlaced:"Placement done! {r}",rkPlaceProg:"Placement {n}/{m} done",rkW:"W",rkL:"L",rkD:"D",rkPl:"Placement",rkAbandon:"You left the last match unfinished, so it was recorded as a loss.",teamPlay:"Team match (Team A vs Team B)",teamPlayDesc:"Split into two teams. Each round, the team with the better average of its members' results scores 1 point. In 1v1 games, one representative per team plays.",teamMode:"Team match",teamA:"Team A",teamB:"Team B",teamPickA:"Join A",teamPickB:"Join B",teamShuffle:"Shuffle randomly",teamBenchTitle:"No team",teamEmpty:"Split into teams first. Each team needs at least one player, with equal numbers, to start.",teamSizes:"Teams must be the same size to start ({a} : {b})",teamMax:"Team matches allow up to 24 players.",teamBench:"{n} player(s) without a team will sit this match out.",teamCol:"Team",teamRep:"Duel round",teamWaitRound:"Waiting for teammates.",teamWaitDuel:"Waiting for the representatives to finish.",teamNote:"Each round, the team with the better average of its members' results scores 1 point. In 1v1 games one representative per team plays and the rest watch.",lbTitle:"Records",lbMine:"My records",lbAll:"Global",lbLocked:"Log in to see other players' rankings.",lbEmpty:"No records yet. Play a round?",lbMore:"Show top 10",lbLess:"Show less",lbLoading:"Loading…",lbFail:"Couldn't load the ranking.",lbPct:"Top {p}%",lbPlace:"#{n}",lbRankLine:"#{n} on this device",recTitle:"Match record",recLine:"{w}W {l}L {d}D",recRate:"Win rate {p}%",recNone:"No matches yet. Practice and AI matches count.",
+pcTitle:"This site is built for PC",pcDesc:"Please visit on a computer with a mouse and keyboard.",pcAnyway:"Look around anyway",rkPlay:"Play ranked",rkLocal:"Local ranked",rkLocalNote:"For now this is a temporary ranked mode against the AI, stored only in this browser. It becomes a real player-vs-player ladder once servers and login exist.",rkPlacing:"Placement {n}/{m}",rkUnranked:"Placing",rkPlaceNote:"Your tier is set after {m} placement matches.",lp:"LP",rkNext:"{n} LP to {t}",rkTopTier:"Top tier reached",rkRecord:"{w}W {d}D {l}L",rkHist:"Recent matches",rkHistNone:"No matches yet. Play your first one.",rkReset:"Reset record",rkResetSure:"Sure? Press again to reset",banTitle:"Ban {n} games",banHint:"Banned games won't appear this match. Once {n} are picked, choosing another releases the oldest pick.",banCount:"Banned {a} / {b}",banGo:"Lock bans",drawTitle:"This match",banMine:"Your bans",banAi:"AI bans",drawList:"Games (in order)",rkGo:"Start match",opp:"Opponent",quitRk:"Leaving now counts as a loss.",stay:"Stay",leave:"Leave (loss)",forfeit:"Forfeit",rkPromo:"Promoted! {r}",rkDemo:"Demoted {r}",rkPlaced:"Placement done! {r}",rkPlaceProg:"Placement {n}/{m} done",rkW:"W",rkL:"L",rkD:"D",rkPl:"Placement",rkAbandon:"You left the last match unfinished, so it was recorded as a loss.",teamPlay:"Team match (Team A vs Team B)",teamPlayDesc:"Split into two teams. Each round, the team with the better average of its members' results scores 1 point. In 1v1 games, one representative per team plays.",teamMode:"Team match",teamA:"Team A",teamB:"Team B",teamPickA:"Join A",teamPickB:"Join B",teamShuffle:"Shuffle randomly",teamBenchTitle:"No team",teamEmpty:"Split into teams first. Each team needs at least one player, with equal numbers, to start.",teamSizes:"Teams must be the same size to start ({a} : {b})",teamMax:"Team matches allow up to 24 players.",teamBench:"{n} player(s) without a team will sit this match out.",teamCol:"Team",teamRep:"Duel round",teamWaitRound:"Waiting for teammates.",teamWaitDuel:"Waiting for the representatives to finish.",teamNote:"Each round, the team with the better average of its members' results scores 1 point. In 1v1 games one representative per team plays and the rest watch.",lbTitle:"Records",lbMine:"My records",lbAll:"Global",lbLocked:"The global ranking is available on the public site, once it's connected to the server.",lbJoinText:"If you join the global ranking, your nickname and best score for each game are uploaded to a server and shown to other players. No email or password needed, and you can delete your records anytime.",lbJoinYes:"Join and see the ranking",lbLeave:"Leave ranking · delete my server records",lbLeaveSure:"Delete for sure? Press once more to delete",lbEmpty:"No records yet. Play a round?",lbMore:"Show top 10",lbLess:"Show less",lbLoading:"Loading…",lbFail:"Couldn't load the ranking.",lbPct:"Top {p}%",lbPlace:"#{n}",lbRankLine:"#{n} on this device",recTitle:"Match record",recLine:"{w}W {l}L {d}D",recRate:"Win rate {p}%",recNone:"No matches yet. Practice and AI matches count.",
 footPrivacy:"Privacy & terms",dTitle:"This round",dAcc:"Accuracy",dHits:"Hits",dMiss:"Misses",dAvg:"Average",dBest:"Fastest",dWorst:"Slowest",dTime:"Time",dLast:"Last attempt",dHold:"Longest hold",dSec:"s",dEach:"Per attempt",}
 };
 
@@ -944,7 +952,7 @@ function runGame(id, {stage, hud, ctx, seed, report, finish, duel}){
 /* [고정] 화면과 대전 방식 */
 /* ---------- 화면 전환 ---------- */
 const view = document.getElementById("view"), top_ = document.getElementById("top"), foot_ = document.getElementById("foot");
-const APP_VERSION = "1.0";
+const APP_VERSION = "1.1";
 const TABS = ["practice","ai","friend","ranked"];
 const TAB_OF = {practice:"practice", ai:"ai", aiResult:"ai", friend:"friend", challenge:"friend", chIntro:"friend", chBetween:"friend", chResult:"friend", room:"friend", ranked:"ranked", daily:"practice", dailyBetween:"practice", rankedBan:"ranked", rankedDraw:"ranked", rankedRound:"ranked", rankedResult:"ranked", rankedQuit:"ranked"};
 let lastTab = store.get("tab", "ai"); if (!TABS.includes(lastTab)) lastTab = "ai";
@@ -1064,7 +1072,7 @@ function drawGames(pool, n, rand=Math.random){
 function saveBest(id, score){
   const rank = Board.add(id, score);   /* 최고 기록을 고치기 전에 */
   const old = state.best[id], better = old == null || compare(id, score, old) > 0;
-  if (better){ state.best[id] = score; store.set("best", state.best) }
+  if (better){ state.best[id] = score; store.set("best", state.best); try{ if (Board.remote) Board.remote.submit(id, score) }catch(e){} }
   return {old, better, rank};
 }
 
@@ -1106,6 +1114,26 @@ function boardBlock(id){
     if (list.length > 5) out.push(btn(t(more ? "lbLess" : "lbMore"), () => { more = !more; paint() }, "ghost brdmore", {id:"lb-more"}));
     return out;
   };
+  /* 참여 전: 무엇이 올라가는지 알려 주고 동의를 받는다. 동의 전에는 서버와 아무것도 주고받지 않는다 */
+  const joinCard = () => {
+    const err = h("div",{class:"err",id:"lb-join-err",role:"alert"});
+    const yes = btn(t("lbJoinYes"), () => {
+      yes.disabled = true; err.textContent = "";
+      Board.remote.join().then(() => { if (tab === "all") paint() }, () => { yes.disabled = false; err.textContent = t("lbFail") });
+    }, "primary", {id:"lb-join-yes"});
+    return h("div",{class:"brdjoin",id:"lb-join"}, h("p",{class:"brdnote"}, t("lbJoinText")),
+      h("div",{class:"brdjoinrow"}, yes, h("a",{class:"muted",href:"privacy.html",target:"_blank",rel:"noopener",id:"lb-join-privacy"}, t("footPrivacy"))), err);
+  };
+  /* 참여 중: 순위표 아래의 "참여 해제·내 서버 기록 삭제" (두 번 눌러야 지워진다) */
+  const leaveRow = () => {
+    let armed = false; const err = h("div",{class:"err",id:"lb-leave-err",role:"alert"});
+    const b = btn(t("lbLeave"), () => {
+      if (!armed){ armed = true; b.textContent = t("lbLeaveSure"); b.classList.add("danger"); return }
+      b.disabled = true; err.textContent = "";
+      Board.remote.leave().then(() => { if (tab === "all") paint() }, () => { b.disabled = false; armed = false; b.textContent = t("lbLeave"); b.classList.remove("danger"); err.textContent = t("lbFail") });
+    }, "ghost brdmore", {id:"lb-leave"});
+    return h("div",{class:"brdleave"}, b, err);
+  };
   const globalRows = r => {
     if (!r.top.length && !r.me) return [note(t("lbEmpty"), "lb-empty")];
     return [h("ol",{class:"brdlist",id:"lb-global"}, r.top.map((x, i) => h("li",{class:"brdrow" + (x.me ? " me" : "")},
@@ -1119,8 +1147,9 @@ function boardBlock(id){
     box.setAttribute("data-tab", tab);   /* 전체 순위를 볼 때는 그림 칸을 접어서 10위까지 한눈에 */
     if (tab === "mine") return body.replaceChildren(...mineRows());
     if (!global) return body.replaceChildren(note(t("lbLocked"), "lb-locked"));
+    if (Board.remote.joined && !Board.remote.joined()) return body.replaceChildren(joinCard());   /* joined가 없는 간단한 remote는 항상 참여한 것으로 본다 */
     const my = ++seq; body.replaceChildren(note(t("lbLoading"), "lb-loading"));
-    Board.fetch(id).then(r => { if (my === seq && tab === "all") body.replaceChildren(...globalRows(r)) },
+    Board.fetch(id).then(r => { if (my === seq && tab === "all") body.replaceChildren(...globalRows(r), ...(Board.remote.leave ? [leaveRow()] : [])) },
       () => { if (my === seq && tab === "all") body.replaceChildren(note(t("lbFail"), "lb-fail")) });
   }
   box.append(h("div",{class:"brdhead"}, h("span",{class:"muted"}, t("lbTitle")), h("div",{class:"brdseg",role:"group","aria-label":t("lbTitle")}, mineBtn, allBtn)), body);
@@ -1353,7 +1382,7 @@ const SCREENS = {
     view.append(h("div",{class:"hero"},
       logo(), h("div",{}, h("h1",{}, t("brand")), h("p",{class:"muted"}, t("tagline"))),
       h("h2",{}, t("nickTitle")),
-      h("form",{class:"nickform",onsubmit:e => { e.preventDefault(); const v = input.value.trim(); if ([...v].length < 2){ err.textContent = t("nickErr"); return input.focus() } state.nick = v; store.set("nick", v); go(p && p.edit ? "mode" : "lang") }},
+      h("form",{class:"nickform",onsubmit:e => { e.preventDefault(); const v = input.value.trim(); if ([...v].length < 2){ err.textContent = t("nickErr"); return input.focus() } state.nick = v; store.set("nick", v); try{ if (Board.remote) Board.remote.sync() }catch(e){} go(p && p.edit ? "mode" : "lang") }},
         input, h("button",{type:"submit",class:"btn primary big"}, t("confirm"))),
       err,
       h("div",{class:"vsline","aria-hidden":"true"}, mine, h("i",{}, "VS"), h("span",{class:"b"}, "???"))
@@ -2090,6 +2119,144 @@ function teamTable(match, snap, me){
 
 /* games/index.js가 게임을 다 불러오면 부른다 */
 function boot(){ go("nick"); getRoom() }
+
+</script>
+<script>
+/* 서버 연결 설정. 공개해도 되는 값만 넣는다. 비워 두면 서버 기능(전체 순위)은 꺼진다.
+   값은 Supabase 대시보드 → Connect 에서 복사: Project URL 과 Publishable key (sb_publishable_ 로 시작).
+   sb_secret_ 키, service_role 키, DB 비밀번호는 절대 여기에 넣지 않는다 (넣으면 core/server.js 가 거부한다). */
+window.KATA_SERVER = window.KATA_SERVER || {
+  url: "https://vvefrfwkmnpvhmqbfykh.supabase.co",
+  key: "sb_publishable_wYS3L7QbUEcR-jveyEsqIQ__ZSJScYZ"
+};
+
+</script>
+<script>
+"use strict";
+/* [고정] 서버(Supabase) 연결: 게임별 전체 순위.
+   config.js 의 url/key 가 비어 있거나 잘못됐으면 이 파일은 아무것도 하지 않고, 화면은 "전체 순위는 서버가 있어야 열려요"로 남는다.
+   · 사용자가 "전체 순위 참여"에 동의하기 전에는 네트워크 요청도, 외부 스크립트 로드도 없다.
+   · 동의하면 익명 로그인(닉네임만, 이메일·비밀번호 없음)을 하고, 게임별 최고 기록을 올린다.
+   · 서버 규칙(테이블·보안·점수 범위)은 supabase/schema.sql 에 있다. 브라우저는 함수 3개(submit_scores, board, delete_my_data)만 부른다. */
+const SERVER = (() => {
+  const LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.97.0";    /* 버전을 고정한 UMD 빌드. 올릴 때는 이 숫자만 바꾼다 */
+  const CFG = (typeof window !== "undefined" && window.KATA_SERVER) || {};
+  const TIMEOUT = 12000;
+
+  /* 설정 검사: 공개용 키만 받는다. 비밀 키가 들어오면 켜지 않고 크게 알린다 */
+  const jwtRole = k => { try{ return JSON.parse(atob(k.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).role }catch(e){ return null } };
+  const urlOk = u => typeof u === "string" && /^https:\/\/[a-z0-9]{8,40}\.supabase\.co\/?$/.test(u);
+  const keyKind = k => typeof k !== "string" ? "" : /^sb_publishable_[A-Za-z0-9_-]{8,}$/.test(k) ? "ok" : /^sb_secret_/.test(k) ? "secret" : k.split(".").length === 3 ? (jwtRole(k) === "anon" ? "ok" : "secret") : "bad";
+  const kind = keyKind(CFG.key);
+  if (kind === "secret") console.error("[카타] config.js 에 비밀 키가 들어 있어요. 서버 기능을 껐어요. 공개용(sb_publishable_) 키로 바꾸고, 노출된 비밀 키는 Supabase에서 다시 발급하세요.");
+  else if ((CFG.url || CFG.key) && (!urlOk(CFG.url) || kind !== "ok")) console.error("[카타] config.js 의 url 또는 key 형식이 맞지 않아요. 서버 기능을 껐어요.");
+  /* Claude 아티팩트 안에서는 바깥 서버로 나가는 요청이 막혀 있어서 켜지 않는다 */
+  const sandbox = typeof window !== "undefined" && !!window.claude;
+  const enabled = urlOk(CFG.url) && kind === "ok" && !sandbox;
+  const base = enabled ? CFG.url.replace(/\/$/, "") : "";
+
+  const joined = () => store.get("srvOn", 0) === 1;
+  const timeout = (p, ms = TIMEOUT) => new Promise((res, rej) => { const id = setTimeout(() => rej(new Error("timeout")), ms); p.then(v => { clearTimeout(id); res(v) }, e => { clearTimeout(id); rej(e) }) });
+
+  /* ---------- 라이브러리와 로그인 ---------- */
+  let client = null, libP = null, sessP = null;
+  function loadLib(){
+    if (window.supabase && window.supabase.createClient) return Promise.resolve(window.supabase);
+    if (!libP) libP = new Promise((res, rej) => {
+      const s = document.createElement("script"); s.src = LIB; s.async = true;
+      s.onload = () => window.supabase && window.supabase.createClient ? res(window.supabase) : rej(new Error("lib"));
+      s.onerror = () => rej(new Error("lib"));
+      document.head.append(s);
+    }).catch(e => { libP = null; throw e });
+    return libP;
+  }
+  async function getClient(){
+    if (client) return client;
+    const lib = await loadLib();
+    client = lib.createClient(base, CFG.key, {auth:{persistSession:true, autoRefreshToken:true, detectSessionInUrl:false, storageKey:"chalna.srv.auth"}});
+    return client;
+  }
+  function session(){
+    if (!sessP) sessP = (async () => {
+      const c = await getClient();
+      const g = await c.auth.getSession();
+      if (g.error) throw g.error;
+      if (g.data && g.data.session) return g.data.session;
+      const r = await c.auth.signInAnonymously();
+      if (r.error || !(r.data && r.data.session)) throw r.error || new Error("auth");
+      return r.data.session;
+    })().finally(() => { sessP = null });
+    return sessP;
+  }
+  /* 서버 함수 호출. 로그인이 풀려 있으면 한 번만 새로 로그인해서 다시 시도 */
+  async function rpc(fn, args, retry = true){
+    await timeout(session());
+    const c = await getClient();
+    const r = await timeout(Promise.resolve(c.rpc(fn, args)));
+    if (r.error){
+      const m = String(r.error.message || "");
+      if (retry && (r.status === 401 || /jwt|not_signed_in/i.test(m))){ try{ await c.auth.signOut({scope:"local"}) }catch(e){} return rpc(fn, args, false) }
+      throw new Error(m || "rpc");
+    }
+    return r.data;
+  }
+
+  /* ---------- 기록 올리기: 모아서 한꺼번에, 실패하면 나중에 다시 ---------- */
+  let pending = new Map(), timer = 0, busy = null, fails = 0;
+  function enqueue(id, score){
+    if (isDuel(id) || !validScore(score)) return;
+    const old = pending.get(id);
+    if (old === undefined || compare(id, score, old) > 0) pending.set(id, score);
+  }
+  const schedule = ms => { clearTimeout(timer); timer = setTimeout(() => { timer = 0; flush() }, ms) };
+  function flush(){
+    if (busy) return busy;
+    if (!pending.size || !joined()) return Promise.resolve();
+    const items = [...pending].slice(0, 30).map(([game, score]) => ({game, score}));
+    items.forEach(x => pending.delete(x.game));
+    busy = rpc("submit_scores", {p_name: state.nick, p_items: items}).then(() => { fails = 0 }, e => {
+      const m = String(e && e.message || "");
+      if (/bad_name|bad_items/.test(m)){ pending = new Map(); return }      /* 다시 해도 소용없는 오류 */
+      items.forEach(x => enqueue(x.game, x.score));
+      fails++;
+      if (/rate_limited/.test(m)) schedule(2600); else if (fails <= 3) schedule(5000 * fails * fails); else pending = new Map();   /* 계속 안 되면 포기: 다음에 열 때 다시 맞춘다 */
+    }).finally(() => { busy = null; if (pending.size && !timer) schedule(800) });
+    return busy;
+  }
+  /* 이 기기의 솔로 게임 최고 기록을 전부 올린다 (서버는 더 좋은 기록일 때만 바꾼다) */
+  function syncAll(){
+    IDS.forEach(id => enqueue(id, state.best[id]));
+    return flush();
+  }
+
+  const remote = {
+    ready: () => enabled,
+    joined,
+    /* 참여: 익명 로그인 → 동의 기록 → 이 기기의 기록 올리기. 로그인이 안 되면 참여하지 않은 상태로 남는다 */
+    async join(){
+      await timeout(session());
+      store.set("srvOn", 1);
+      try{ await syncAll() }catch(e){}
+    },
+    /* 참여 해제: 서버의 내 기록을 지우고(가능하면 익명 계정도), 이 기기에서도 로그아웃 */
+    async leave(){
+      pending = new Map(); clearTimeout(timer); timer = 0;
+      await rpc("delete_my_data", {});
+      store.set("srvOn", 0);
+      try{ const c = await getClient(); await c.auth.signOut({scope:"local"}) }catch(e){}
+    },
+    fetch: id => rpc("board", {p_game: id}),
+    /* 새 최고 기록이 나왔을 때 (참여 중일 때만 올린다) */
+    submit(id, score){ if (!joined()) return; enqueue(id, score); schedule(800) },
+    /* 닉네임을 바꿨을 때: 순위표에 보이는 이름도 새로 올린다 */
+    sync(){ if (joined()) syncAll().catch(() => {}) }
+  };
+  if (enabled){
+    Board.remote = remote;
+    if (joined()) setTimeout(() => syncAll().catch(() => {}), 2500);
+  }
+  return {enabled, remote, reason: enabled ? "" : sandbox ? "sandbox" : kind === "secret" ? "secret" : (CFG.url || CFG.key) ? "bad" : "empty"};
+})();
 
 </script>
 <script>

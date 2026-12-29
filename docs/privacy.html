@@ -43,22 +43,33 @@ section[data-l]{display:none}
 
 <section data-l="ko" lang="ko">
   <h1>개인정보·이용안내</h1>
-  <p class="meta">시행일 2026년 12월 25일 · 카타 v1.0</p>
+  <p class="meta">시행일 2026년 12월 29일 · 카타 v1.1</p>
   <div class="box"><ul>
-    <li>회원가입·로그인이 없어요.</li>
+    <li>이메일·비밀번호로 가입하는 일이 없어요. 전체 순위에 참여할 때만 닉네임으로 된 익명 계정이 만들어져요.</li>
     <li>광고나 방문 분석 도구를 쓰지 않아요.</li>
-    <li>운영자의 서버로 보내는 개인정보가 없어요. 기록은 모두 내 브라우저 안에만 저장돼요.</li>
+    <li>전체 순위에 참여하기 전에는 서버로 보내는 정보가 없어요. 기록은 내 브라우저 안에만 저장돼요.</li>
     <li>쿠키를 쓰지 않아요.</li>
   </ul></div>
   <h2>내 브라우저에 저장되는 것</h2>
   <p>닉네임, 언어·테마·소리 설정, 게임별 기록(최고 기록과 최근 기록), 랭크 점수와 전적, 데일리 챌린지 결과와 연속일, AI 난이도·친선 대전 설정, 마지막으로 본 탭 같은 값이에요. 브라우저의 로컬 저장소(localStorage)에 들어가고 운영자는 볼 수 없어요.</p>
   <p>지우려면 브라우저 설정에서 이 사이트의 저장 데이터를 삭제하면 돼요. 지운 기록은 되돌릴 수 없고, 다른 기기나 다른 브라우저와는 이어지지 않아요.</p>
+  <h2>전체 순위에 참여하면</h2>
+  <p>전체 순위 탭에서 <b>참여</b>를 눌러야 시작돼요. 누르기 전에는 서버와 아무것도 주고받지 않아요.</p>
+  <ul>
+    <li><b>서버로 올라가는 것</b>: 닉네임, 게임별 최고 기록, 기록을 올린 시각, 무작위로 만들어진 익명 계정 번호. 이메일·실명·연락처·위치는 받지 않아요.</li>
+    <li><b>보이는 범위</b>: 게임별 순위표 위쪽 10명의 닉네임과 기록이 다른 참여자에게 보여요. 내 순위와 상위 몇 %는 나만 봐요.</li>
+    <li><b>서버</b>: 외국 업체(Supabase)의 서비스를 써요. 접속 과정에서 IP 주소 같은 접속 정보가 서버 운영 쪽에 남을 수 있어요.</li>
+    <li><b>이 기기에 저장되는 것</b>: 참여 여부와 익명 로그인 정보(브라우저 localStorage).</li>
+    <li><b>지우기</b>: 전체 순위 탭 아래의 "참여 해제 · 내 서버 기록 삭제"를 두 번 누르면 서버의 내 닉네임·기록·익명 계정이 삭제돼요. 되돌릴 수 없어요. 브라우저 데이터만 지우면 이 기기에서 그 계정으로 돌아올 수 없지만 서버의 기록은 남으니, 먼저 삭제 버튼을 눌러 주세요.</li>
+    <li><b>보관 기간</b>: 직접 삭제하기 전까지 보관해요.</li>
+  </ul>
   <h2>외부 서비스</h2>
-  <p>글꼴을 Google Fonts에서 불러와요. 이때 접속 정보(IP 주소, 브라우저 종류 등)가 Google에 전달될 수 있어요. 이 사이트가 직접 모으는 정보는 아니에요. 자세한 내용은 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>을 참고해 주세요.</p>
+  <p>글꼴을 Google Fonts에서 불러와요. 이때 접속 정보(IP 주소, 브라우저 종류 등)가 Google에 전달될 수 있어요. 이 사이트가 직접 모으는 정보는 아니에요. 자세한 내용은 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>을 참고해 주세요. 전체 순위에 참여한 뒤에는 서버 연결용 스크립트를 jsDelivr(CDN)에서 불러오고, Supabase 서버와 통신해요.</p>
   <h2>다른 사람에게 전달되는 것</h2>
   <ul>
     <li><b>도전장 코드</b>: 만든 사람의 닉네임, 고른 게임, 기록이 코드에 들어 있어요. 코드를 받은 사람은 이 내용을 볼 수 있어요.</li>
     <li><b>실시간 방</b>: 지원되는 환경에서만 열려요. 같은 방에 들어온 사람에게 닉네임과 진행 상태가 전달돼요. 방 코드를 아는 사람은 누구나 들어올 수 있고, 비밀번호는 문을 잠그는 정도의 기능이에요.</li>
+    <li>닉네임은 순위표에 보여요. 부적절한 닉네임은 바꾸거나 지울 수 있어요.</li>
     <li>닉네임에는 실명이나 연락처 같은 개인정보를 쓰지 마세요.</li>
   </ul>
   <h2>이용 안내</h2>
@@ -66,31 +77,42 @@ section[data-l]{display:none}
     <li>카타는 개인이 만든 무료 서비스이고, 지금은 첫 버전(베타)이에요.</li>
     <li>오류, 기록 손실, 예고 없는 변경이나 중단이 있을 수 있어요.</li>
     <li>닉네임으로 다른 사람을 사칭하거나 욕설·혐오 표현을 쓰지 마세요.</li>
-    <li>자동 입력 도구나 프로그램으로 만든 기록은 인정하지 않아요. 앞으로 순위표가 생기면 이런 기록은 지울 수 있어요.</li>
+    <li>자동 입력 도구나 프로그램으로 만든 기록은 인정하지 않아요. 이런 기록은 전체 순위에서 지울 수 있어요.</li>
   </ul>
   <h2>이 문서가 바뀔 때</h2>
-  <p>서버, 로그인, 광고, 방문 분석 같은 기능이 생기면 먼저 이 문서를 고치고 시행일을 바꿔요.</p>
+  <p>광고, 방문 분석, 이메일·소셜 계정 로그인 같은 기능이 생기면 먼저 이 문서를 고치고 시행일을 바꿔요.</p>
   <a class="back" href="index.html">← 카타로 돌아가기</a>
 </section>
 
 <section data-l="zh" lang="zh-Hans">
   <h1>隐私与使用说明</h1>
-  <p class="meta">生效日期：2026年12月25日 · Kata v1.0</p>
+  <p class="meta">生效日期：2026年12月29日 · Kata v1.1</p>
   <div class="box"><ul>
-    <li>无需注册或登录。</li>
+    <li>无需用邮箱或密码注册。只有参加全部排名时，才会创建以昵称为名的匿名账号。</li>
     <li>不使用广告或访问分析工具。</li>
-    <li>不会向运营者的服务器发送任何个人信息，所有记录只保存在你的浏览器中。</li>
+    <li>参加全部排名之前，不会向服务器发送任何信息，所有记录只保存在你的浏览器中。</li>
     <li>不使用 Cookie。</li>
   </ul></div>
   <h2>保存在你浏览器中的内容</h2>
   <p>包括昵称、语言/主题/声音设置、各游戏的记录（最佳与近期成绩）、排位分数与战绩、每日挑战结果与连续天数、AI 难度和好友对战设置、上次查看的标签页等。这些内容存放在浏览器的本地存储（localStorage）中，运营者无法查看。</p>
   <p>如需删除，请在浏览器设置中清除本网站的存储数据。删除后无法恢复，也不会在其他设备或其他浏览器之间同步。</p>
+  <h2>参加全部排名后</h2>
+  <p>只有在“全部排名”标签中点击<b>参加</b>后才会开始。点击之前，不会与服务器交换任何内容。</p>
+  <ul>
+    <li><b>上传到服务器的内容</b>：昵称、各游戏最佳成绩、上传时间，以及随机生成的匿名账号编号。不收集邮箱、真实姓名、联系方式和位置。</li>
+    <li><b>公开范围</b>：各游戏排行榜前10名的昵称和成绩会显示给其他参与者。你自己的名次和“前百分之几”只有你能看到。</li>
+    <li><b>服务器</b>：使用海外公司（Supabase）的服务。连接过程中，IP 地址等连接信息可能会保留在服务器运营方。</li>
+    <li><b>保存在本设备的内容</b>：是否参加，以及匿名登录信息（浏览器 localStorage）。</li>
+    <li><b>删除</b>：在“全部排名”标签下方连按两次“退出排名 · 删除我的服务器记录”，服务器上的昵称、成绩和匿名账号就会被删除，无法恢复。若只清除浏览器数据，虽然无法在本设备回到该账号，但服务器上的记录仍会保留，请先点击删除按钮。</li>
+    <li><b>保存期限</b>：在你自行删除之前一直保存。</li>
+  </ul>
   <h2>外部服务</h2>
-  <p>字体从 Google Fonts 加载，此时你的访问信息（IP 地址、浏览器类型等）可能会传送给 Google。这不是本网站直接收集的信息。详情请见 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私权政策</a>。</p>
+  <p>字体从 Google Fonts 加载，此时你的访问信息（IP 地址、浏览器类型等）可能会传送给 Google。这不是本网站直接收集的信息。详情请见 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私权政策</a>。参加全部排名后，会从 jsDelivr（CDN）加载用于连接服务器的脚本，并与 Supabase 服务器通信。</p>
   <h2>会传达给他人的内容</h2>
   <ul>
     <li><b>挑战码</b>：码中包含创建者的昵称、所选游戏和成绩，收到挑战码的人可以看到这些内容。</li>
     <li><b>实时房间</b>：仅在支持的环境中开放。你的昵称和进行状态会传给同一房间的人。知道房间码的人都可以进入，密码只相当于一把简单的“门锁”。</li>
+    <li>昵称会显示在排行榜上，不当的昵称可能被修改或删除。</li>
     <li>请不要在昵称中填写真实姓名或联系方式等个人信息。</li>
   </ul>
   <h2>使用说明</h2>
@@ -98,31 +120,42 @@ section[data-l]{display:none}
     <li>Kata 是个人制作的免费服务，目前为第一个版本（测试版）。</li>
     <li>可能出现错误、记录丢失，或未经预告的变更与中止。</li>
     <li>请勿用昵称冒充他人，或使用辱骂、仇恨性言论。</li>
-    <li>使用自动输入工具或程序产生的成绩不予认可。今后如设立排行榜，此类成绩可能被删除。</li>
+    <li>使用自动输入工具或程序产生的成绩不予认可。此类成绩可能会从全部排名中删除。</li>
   </ul>
   <h2>本文档变更时</h2>
-  <p>如果新增服务器、登录、广告、访问分析等功能，会先修改本文档并更新生效日期。</p>
+  <p>如果新增广告、访问分析、邮箱或社交账号登录等功能，会先修改本文档并更新生效日期。</p>
   <a class="back" href="index.html">← 返回 Kata</a>
 </section>
 
 <section data-l="ja" lang="ja">
   <h1>プライバシーと利用案内</h1>
-  <p class="meta">施行日 2026年12月25日 · Kata v1.0</p>
+  <p class="meta">施行日 2026年12月29日 · Kata v1.1</p>
   <div class="box"><ul>
-    <li>会員登録やログインはありません。</li>
+    <li>メールやパスワードでの登録はありません。全体ランキングに参加したときだけ、ニックネームの匿名アカウントが作られます。</li>
     <li>広告やアクセス解析ツールは使っていません。</li>
-    <li>運営者のサーバーに送る個人情報はありません。記録はすべてお使いのブラウザの中だけに保存されます。</li>
+    <li>全体ランキングに参加するまでは、サーバーに送る情報はありません。記録はお使いのブラウザの中だけに保存されます。</li>
     <li>Cookie は使っていません。</li>
   </ul></div>
   <h2>ブラウザに保存されるもの</h2>
   <p>ニックネーム、言語・テーマ・サウンドの設定、ゲームごとの記録（ベストと最近の記録）、ランクのポイントと戦績、デイリーチャレンジの結果と連続日数、AI の強さやフレンド対戦の設定、最後に開いたタブなどです。ブラウザのローカルストレージ（localStorage）に入り、運営者は見ることができません。</p>
   <p>削除するには、ブラウザの設定でこのサイトの保存データを消してください。消した記録は元に戻せず、ほかの端末やブラウザとは引き継がれません。</p>
+  <h2>全体ランキングに参加すると</h2>
+  <p>全体ランキングのタブで<b>参加</b>を押すと始まります。押す前は、サーバーと何もやり取りしません。</p>
+  <ul>
+    <li><b>サーバーに送られるもの</b>：ニックネーム、ゲームごとのベスト記録、記録を送った時刻、ランダムに作られた匿名アカウント番号。メール・本名・連絡先・位置情報は受け取りません。</li>
+    <li><b>見える範囲</b>：ゲームごとのランキング上位10人のニックネームと記録が、ほかの参加者に表示されます。自分の順位や「上位何%」は自分だけが見られます。</li>
+    <li><b>サーバー</b>：海外の事業者（Supabase）のサービスを使います。接続の際、IP アドレスなどの接続情報がサーバー運営側に残ることがあります。</li>
+    <li><b>この端末に保存されるもの</b>：参加しているかどうかと、匿名ログインの情報（ブラウザの localStorage）。</li>
+    <li><b>削除</b>：全体ランキングのタブの下にある「参加をやめる・サーバーの記録を削除」を2回押すと、サーバー上の自分のニックネーム・記録・匿名アカウントが削除されます。元に戻せません。ブラウザのデータだけを消すと、この端末ではそのアカウントに戻れなくなりますが、サーバー上の記録は残るため、先に削除ボタンを押してください。</li>
+    <li><b>保管期間</b>：自分で削除するまで保管します。</li>
+  </ul>
   <h2>外部サービス</h2>
-  <p>フォントは Google Fonts から読み込みます。このとき、接続情報（IP アドレス、ブラウザの種類など）が Google に送られることがあります。このサイトが直接集めている情報ではありません。詳しくは <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google プライバシーポリシー</a>をご覧ください。</p>
+  <p>フォントは Google Fonts から読み込みます。このとき、接続情報（IP アドレス、ブラウザの種類など）が Google に送られることがあります。このサイトが直接集めている情報ではありません。詳しくは <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google プライバシーポリシー</a>をご覧ください。全体ランキングに参加したあとは、サーバー接続用のスクリプトを jsDelivr（CDN）から読み込み、Supabase のサーバーと通信します。</p>
   <h2>ほかの人に伝わるもの</h2>
   <ul>
     <li><b>挑戦状コード</b>：作成者のニックネーム、選んだゲーム、記録がコードに含まれます。コードを受け取った人はその内容を見られます。</li>
     <li><b>リアルタイムルーム</b>：対応している環境でのみ開けます。同じルームに入った人にニックネームと進行状況が伝わります。ルームコードを知っている人は誰でも入れ、パスワードは「扉に鍵をかける」程度の機能です。</li>
+    <li>ニックネームはランキングに表示されます。不適切なニックネームは変更または削除することがあります。</li>
     <li>ニックネームに本名や連絡先などの個人情報は使わないでください。</li>
   </ul>
   <h2>ご利用にあたって</h2>
@@ -130,31 +163,42 @@ section[data-l]{display:none}
     <li>Kata は個人が作った無料サービスで、現在は最初のバージョン（ベータ）です。</li>
     <li>エラーや記録の消失、予告のない変更・停止が起こることがあります。</li>
     <li>ニックネームで他人になりすましたり、暴言・差別的な表現を使ったりしないでください。</li>
-    <li>自動入力ツールやプログラムで出した記録は認めません。今後ランキングができた場合、そうした記録は削除することがあります。</li>
+    <li>自動入力ツールやプログラムで出した記録は認めません。そうした記録は全体ランキングから削除することがあります。</li>
   </ul>
   <h2>この文書が変わるとき</h2>
-  <p>サーバー、ログイン、広告、アクセス解析などの機能を追加するときは、先にこの文書を直して施行日を更新します。</p>
+  <p>広告、アクセス解析、メールやソーシャルアカウントでのログインなどの機能を追加するときは、先にこの文書を直して施行日を更新します。</p>
   <a class="back" href="index.html">← Kata に戻る</a>
 </section>
 
 <section data-l="en" lang="en">
   <h1>Privacy &amp; terms</h1>
-  <p class="meta">Effective December 25, 2026 · Kata v1.0</p>
+  <p class="meta">Effective December 29, 2026 · Kata v1.1</p>
   <div class="box"><ul>
-    <li>No sign-up or login.</li>
+    <li>No sign-up with email or password. An anonymous account under your nickname is created only if you join the global ranking.</li>
     <li>No ads and no analytics tools.</li>
-    <li>No personal data is sent to the operator's servers. Your records stay inside your own browser.</li>
+    <li>Nothing is sent to a server until you join the global ranking. Until then your records stay inside your own browser.</li>
     <li>No cookies.</li>
   </ul></div>
   <h2>What is saved in your browser</h2>
   <p>Your nickname, language / theme / sound settings, per-game records (best and recent), ranked points and match history, daily challenge results and streak, AI difficulty and friendly-match settings, and the last tab you viewed. These live in your browser's local storage (localStorage) and the operator cannot see them.</p>
   <p>To remove them, clear this site's stored data in your browser settings. Cleared records cannot be recovered, and nothing is synced to other devices or browsers.</p>
+  <h2>If you join the global ranking</h2>
+  <p>It starts only when you press <b>Join</b> in the Global tab. Before that, nothing is exchanged with the server.</p>
+  <ul>
+    <li><b>What is uploaded</b>: your nickname, your best score for each game, when it was uploaded, and a randomly generated anonymous account ID. No email, real name, contact details or location.</li>
+    <li><b>Who can see it</b>: the nicknames and scores of the top 10 for each game are shown to other participants. Your own rank and "top %" are shown only to you.</li>
+    <li><b>Server</b>: an overseas provider (Supabase). Connection details such as your IP address may remain with the server operator.</li>
+    <li><b>Saved on this device</b>: whether you joined, and the anonymous login information (browser localStorage).</li>
+    <li><b>Deleting</b>: press "Leave ranking · delete my server records" below the Global tab twice, and your nickname, records and anonymous account are deleted from the server. This cannot be undone. If you only clear your browser data, you cannot return to that account on this device, but the records stay on the server, so press the delete button first.</li>
+    <li><b>Retention</b>: kept until you delete them.</li>
+  </ul>
   <h2>External services</h2>
-  <p>Fonts are loaded from Google Fonts. When that happens, connection details (such as your IP address and browser type) may be sent to Google. This site does not collect them itself. See the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> for details.</p>
+  <p>Fonts are loaded from Google Fonts. When that happens, connection details (such as your IP address and browser type) may be sent to Google. This site does not collect them itself. See the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> for details. After you join the global ranking, a script for connecting to the server is loaded from jsDelivr (a CDN), and your browser talks to Supabase's servers.</p>
   <h2>What reaches other people</h2>
   <ul>
     <li><b>Challenge codes</b>: the code contains the creator's nickname, the chosen games and the scores. Anyone who receives the code can read them.</li>
     <li><b>Live rooms</b>: only available in supported environments. Your nickname and progress are passed to the others in the same room. Anyone who knows the room code can join, and the password is only a simple "door lock".</li>
+    <li>Nicknames appear on the ranking, so inappropriate ones may be changed or removed.</li>
     <li>Please do not put your real name, contact details or other personal data in your nickname.</li>
   </ul>
   <h2>Terms of use</h2>
@@ -162,10 +206,10 @@ section[data-l]{display:none}
     <li>Kata is a free service made by an individual and is currently a first (beta) version.</li>
     <li>There may be bugs, lost records, and changes or shutdowns without notice.</li>
     <li>Do not impersonate others or use abusive or hateful language in your nickname.</li>
-    <li>Records made with auto-input tools or programs are not recognized. If leaderboards are added later, such records may be removed.</li>
+    <li>Records made with auto-input tools or programs are not recognized. Such records may be removed from the global ranking.</li>
   </ul>
   <h2>When this page changes</h2>
-  <p>If features such as servers, login, ads or analytics are added, this page will be updated first and the effective date changed.</p>
+  <p>If features such as ads, analytics, or email or social login are added, this page will be updated first and the effective date changed.</p>
   <a class="back" href="index.html">← Back to Kata</a>
 </section>
 </div>

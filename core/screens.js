@@ -2,7 +2,7 @@
 /* [고정] 화면과 대전 방식 */
 /* ---------- 화면 전환 ---------- */
 const view = document.getElementById("view"), top_ = document.getElementById("top"), foot_ = document.getElementById("foot");
-const APP_VERSION = "1.0";
+const APP_VERSION = "1.1";
 const TABS = ["practice","ai","friend","ranked"];
 const TAB_OF = {practice:"practice", ai:"ai", aiResult:"ai", friend:"friend", challenge:"friend", chIntro:"friend", chBetween:"friend", chResult:"friend", room:"friend", ranked:"ranked", daily:"practice", dailyBetween:"practice", rankedBan:"ranked", rankedDraw:"ranked", rankedRound:"ranked", rankedResult:"ranked", rankedQuit:"ranked"};
 let lastTab = store.get("tab", "ai"); if (!TABS.includes(lastTab)) lastTab = "ai";
@@ -122,7 +122,7 @@ function drawGames(pool, n, rand=Math.random){
 function saveBest(id, score){
   const rank = Board.add(id, score);   /* 최고 기록을 고치기 전에 */
   const old = state.best[id], better = old == null || compare(id, score, old) > 0;
-  if (better){ state.best[id] = score; store.set("best", state.best) }
+  if (better){ state.best[id] = score; store.set("best", state.best); try{ if (Board.remote) Board.remote.submit(id, score) }catch(e){} }
   return {old, better, rank};
 }
 
@@ -164,6 +164,26 @@ function boardBlock(id){
     if (list.length > 5) out.push(btn(t(more ? "lbLess" : "lbMore"), () => { more = !more; paint() }, "ghost brdmore", {id:"lb-more"}));
     return out;
   };
+  /* 참여 전: 무엇이 올라가는지 알려 주고 동의를 받는다. 동의 전에는 서버와 아무것도 주고받지 않는다 */
+  const joinCard = () => {
+    const err = h("div",{class:"err",id:"lb-join-err",role:"alert"});
+    const yes = btn(t("lbJoinYes"), () => {
+      yes.disabled = true; err.textContent = "";
+      Board.remote.join().then(() => { if (tab === "all") paint() }, () => { yes.disabled = false; err.textContent = t("lbFail") });
+    }, "primary", {id:"lb-join-yes"});
+    return h("div",{class:"brdjoin",id:"lb-join"}, h("p",{class:"brdnote"}, t("lbJoinText")),
+      h("div",{class:"brdjoinrow"}, yes, h("a",{class:"muted",href:"privacy.html",target:"_blank",rel:"noopener",id:"lb-join-privacy"}, t("footPrivacy"))), err);
+  };
+  /* 참여 중: 순위표 아래의 "참여 해제·내 서버 기록 삭제" (두 번 눌러야 지워진다) */
+  const leaveRow = () => {
+    let armed = false; const err = h("div",{class:"err",id:"lb-leave-err",role:"alert"});
+    const b = btn(t("lbLeave"), () => {
+      if (!armed){ armed = true; b.textContent = t("lbLeaveSure"); b.classList.add("danger"); return }
+      b.disabled = true; err.textContent = "";
+      Board.remote.leave().then(() => { if (tab === "all") paint() }, () => { b.disabled = false; armed = false; b.textContent = t("lbLeave"); b.classList.remove("danger"); err.textContent = t("lbFail") });
+    }, "ghost brdmore", {id:"lb-leave"});
+    return h("div",{class:"brdleave"}, b, err);
+  };
   const globalRows = r => {
     if (!r.top.length && !r.me) return [note(t("lbEmpty"), "lb-empty")];
     return [h("ol",{class:"brdlist",id:"lb-global"}, r.top.map((x, i) => h("li",{class:"brdrow" + (x.me ? " me" : "")},
@@ -177,8 +197,9 @@ function boardBlock(id){
     box.setAttribute("data-tab", tab);   /* 전체 순위를 볼 때는 그림 칸을 접어서 10위까지 한눈에 */
     if (tab === "mine") return body.replaceChildren(...mineRows());
     if (!global) return body.replaceChildren(note(t("lbLocked"), "lb-locked"));
+    if (Board.remote.joined && !Board.remote.joined()) return body.replaceChildren(joinCard());   /* joined가 없는 간단한 remote는 항상 참여한 것으로 본다 */
     const my = ++seq; body.replaceChildren(note(t("lbLoading"), "lb-loading"));
-    Board.fetch(id).then(r => { if (my === seq && tab === "all") body.replaceChildren(...globalRows(r)) },
+    Board.fetch(id).then(r => { if (my === seq && tab === "all") body.replaceChildren(...globalRows(r), ...(Board.remote.leave ? [leaveRow()] : [])) },
       () => { if (my === seq && tab === "all") body.replaceChildren(note(t("lbFail"), "lb-fail")) });
   }
   box.append(h("div",{class:"brdhead"}, h("span",{class:"muted"}, t("lbTitle")), h("div",{class:"brdseg",role:"group","aria-label":t("lbTitle")}, mineBtn, allBtn)), body);
@@ -411,7 +432,7 @@ const SCREENS = {
     view.append(h("div",{class:"hero"},
       logo(), h("div",{}, h("h1",{}, t("brand")), h("p",{class:"muted"}, t("tagline"))),
       h("h2",{}, t("nickTitle")),
-      h("form",{class:"nickform",onsubmit:e => { e.preventDefault(); const v = input.value.trim(); if ([...v].length < 2){ err.textContent = t("nickErr"); return input.focus() } state.nick = v; store.set("nick", v); go(p && p.edit ? "mode" : "lang") }},
+      h("form",{class:"nickform",onsubmit:e => { e.preventDefault(); const v = input.value.trim(); if ([...v].length < 2){ err.textContent = t("nickErr"); return input.focus() } state.nick = v; store.set("nick", v); try{ if (Board.remote) Board.remote.sync() }catch(e){} go(p && p.edit ? "mode" : "lang") }},
         input, h("button",{type:"submit",class:"btn primary big"}, t("confirm"))),
       err,
       h("div",{class:"vsline","aria-hidden":"true"}, mine, h("i",{}, "VS"), h("span",{class:"b"}, "???"))

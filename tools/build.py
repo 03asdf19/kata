@@ -44,7 +44,7 @@ def build():
         heads.append(m.group(0).strip())
         return ""
     page = HEAD_TAG.sub(pull, page)          # 스크립트를 끼워 넣기 전에 해야 스크립트 안의 글자와 섞이지 않는다
-    page = re.sub(r'<script src="(core/[a-z0-9_]+\.js)"></script>\n?', lambda m: inline(m.group(1)), page)
+    page = re.sub(r'<script src="((?:core/[a-z0-9_]+|config)\.js)"></script>\n?', lambda m: inline(m.group(1)), page)
     games = "".join(inline(f"games/{g}.js") for g in game_ids() if (root / "games" / f"{g}.js").exists())
     page = page.replace('<script src="games/index.js"></script>', games + inline("games/index.js"))
     html = ('<!doctype html>\n<html lang="ko"><head><meta charset="utf-8">'
